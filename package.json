@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.0",
+    "canvas": "^3.2.3",
+    "pdfjs-dist": "^5.7.284",
+    "puppeteer-core": "^24.43.1",
+    "tesseract.js": "^7.0.0"
+  }
+}

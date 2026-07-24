@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Inspect</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        height: 100%;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+      }
+
+      video {
+        width: min(100vw, 1280px);
+        height: auto;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="referenceVideo" autoplay muted playsinline controls>
+      <source src="./PinDown.io_@visionsphere__1775484779 (1).mp4" type="video/mp4" />
+    </video>
+    <script>
+      const video = document.getElementById("referenceVideo");
+      const params = new URLSearchParams(window.location.search);
+      const requestedTime = Number(params.get("t") || "1.2");
+      video.addEventListener("loadedmetadata", () => {
+        video.currentTime = Math.min(
+          Math.max(requestedTime, 0),
+          Math.max(video.duration - 0.1, 0)
+        );
+      });
+      video.addEventListener("seeked", () => {
+        document.body.dataset.ready = "true";
+      });
+    </script>
+  </body>
+</html>
